@@ -57,6 +57,13 @@
     .card p { color:var(--mint); font-size:.93rem; margin:.4rem 0 1rem; }
     .card ul { color:var(--mint); font-size:.88rem; padding-left:1.1rem; margin:0 0 1.1rem; }
     .card .btn { margin-top:auto; text-align:center; }
+    .card audio { width:100%; margin:.2rem 0 .35rem; }
+    .card .preview-label { color:var(--sand); font-size:.76rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin:.2rem 0 .25rem; }
+    .card .preview-note { color:#a9c7ba; font-size:.78rem; margin:0 0 .8rem; }
+    .card .preview-transcript { border:0; border-top:1px solid var(--line); margin:0 0 .6rem; padding:.1rem 0 0; }
+    .card .preview-transcript summary { color:var(--sand); font-size:.8rem; font-weight:700; line-height:1.4; padding:.55rem 0; }
+    .card .preview-transcript p { color:var(--mint); font-size:.85rem; line-height:1.55; margin:0 0 .5rem; }
+    summary:focus-visible { outline:2px solid var(--sand); outline-offset:2px; border-radius:4px; }
     .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; counter-reset:step; }
     .step { border-left:2px solid var(--sand); padding:0 0 0 18px; }
     .step h3 { margin:0 0 .25rem; font-size:1.05rem; }
@@ -198,7 +205,7 @@
       <div class="wrap">
         <div class="eyebrow">Holiday giveaways · $0+</div>
         <h2>Three Christmas characters. Pay what you want.</h2>
-        <p class="sub">Each app is locked to one character and one voice. Start at $0; the suggested price is $9.99. These are separate gifts, not part of the Lite, Full, or T's Voice Creator editions above. <a href="https://mrtscomputers.gumroad.com/voice-gifts/landing/embed#holiday-voices">Hear the three voices on the gift page</a>.</p>
+        <p class="sub">Each app is locked to one character and one voice. Start at $0; the suggested price is $9.99. These are separate gifts, not part of the Lite, Full, or T's Voice Creator editions above. Hear the three voices below.</p>
         <p class="sub">Holiday previews use Pocket TTS by Kyutai (CC-BY-4.0; ONNX export by KevinAHM). Kyutai does not endorse this product.</p>
         <div class="grid">
           <article class="card">
@@ -206,6 +213,16 @@
             <div class="price">$0+</div>
             <h3>Talk with Santa</h3>
             <p>A deep, cheerful voice for Christmas wishes and cozy stories.</p>
+            <p class="preview-label">Hear the Santa voice</p>
+            <audio controls preload="none" aria-label="Talk with Santa voice preview">
+              <source src="audio/santa-demo.mp3" type="audio/mpeg">
+              <a href="audio/santa-demo.mp3">Hear the Santa voice</a>
+            </audio>
+            <p class="preview-note">Voice preview · CC0 voice</p>
+            <details class="preview-transcript" data-preview-transcript="santa">
+              <summary>Read Santa transcript</summary>
+              <p>Ho ho ho! Merry Christmas, friend. Come in from the cold and warm up. I'm Santa Claus. I love a good Christmas story, a warm cup of cocoa, and the happy sound of Christmas morning. Tell me, what do you like best about the season? Ah, what a lovely answer. A little kindness goes a long way at Christmas. Now, what would you like to do today? We could plan a cozy evening, think of a small gift, or share a Christmas memory. Ho ho ho! I'm listening, and I have all the time in the world. Now, where shall we begin? A story, a wish, or a little Christmas magic?</p>
+            </details>
             <ul><li>One locked character and voice</li><li>Full Android app, ready to install</li><li>64-bit ARM Android 8.0+, 2 GB RAM</li></ul>
             <a class="btn btn-main" href="https://mrtscomputers.gumroad.com/l/talk-with-santa">Get Talk with Santa →</a>
           </article>
@@ -214,6 +231,16 @@
             <div class="price">$0+</div>
             <h3>Talk with Mrs. Claus</h3>
             <p>A warm, lively voice for recipes, memories, and family traditions.</p>
+            <p class="preview-label">Hear the Mrs. Claus voice</p>
+            <audio controls preload="none" aria-label="Talk with Mrs. Claus voice preview">
+              <source src="audio/mrs-claus-demo.mp3" type="audio/mpeg">
+              <a href="audio/mrs-claus-demo.mp3">Hear the Mrs. Claus voice</a>
+            </audio>
+            <p class="preview-note">Voice preview · CC0 voice</p>
+            <details class="preview-transcript" data-preview-transcript="mrs-claus">
+              <summary>Read Mrs. Claus transcript</summary>
+              <p>Well, hello, dear. Come in and warm up. I'm Mrs. Claus. The cocoa is hot, and the kitchen smells of cinnamon and cookies. I love family recipes, old ornaments, and the little traditions that make Christmas feel like home. What Christmas memory always makes you smile? Oh, that is a lovely memory. I can almost see the lights and hear the laughter. Let's have a cozy chat. There is always room for one more at our table. Would you like a cookie? I made them this morning, with a little extra cinnamon. I'm so glad you came, dear. Sit by the fire and tell me about your day. Take your time, dear. The best stories always have a warm beginning.</p>
+            </details>
             <ul><li>One locked character and voice</li><li>Full Android app, ready to install</li><li>64-bit ARM Android 8.0+, 2 GB RAM</li></ul>
             <a class="btn btn-main" href="https://mrtscomputers.gumroad.com/l/talk-with-mrs-claus">Get Talk with Mrs. Claus →</a>
           </article>
@@ -222,6 +249,16 @@
             <div class="price">$0+</div>
             <h3>Talk with Head Elf</h3>
             <p>A bright, quick voice for lists, ideas, and workshop fun.</p>
+            <p class="preview-label">Hear the Head Elf voice</p>
+            <audio controls preload="none" aria-label="Talk with Head Elf voice preview">
+              <source src="audio/head-elf-demo.mp3" type="audio/mpeg">
+              <a href="audio/head-elf-demo.mp3">Hear the Head Elf voice</a>
+            </audio>
+            <p class="preview-note">Voice preview · CC0 voice</p>
+            <details class="preview-transcript" data-preview-transcript="head-elf">
+              <summary>Read Head Elf transcript</summary>
+              <p>I'm the Head Elf. Christmas is coming! I have my list, my ribbon, and some wrapping paper. I can help with a gift idea, a plan, or a small kind deed. What would you like to do this Christmas? Yes! I love that idea. We can make a plan, check it twice, and add some sparkle. Every list starts with one small idea. It is time to get to work! We are going to have fun. Come on, let's make something merry! I have a red ribbon, a gold bow, and a very important job for you. Quick question: what is the best gift you ever gave someone? Ooh, I like that! Let's add it to the list and make it shine. I have a little test for you: name one thing that makes Christmas feel special. What a great answer! A gold star for that one, too. Now, take a deep breath. We have a list, and we are ready to go!</p>
+            </details>
             <ul><li>One locked character and voice</li><li>Full Android app, ready to install</li><li>64-bit ARM Android 8.0+, 2 GB RAM</li></ul>
             <a class="btn btn-main" href="https://mrtscomputers.gumroad.com/l/talk-with-head-elf">Get Talk with Head Elf →</a>
           </article>
@@ -292,5 +329,14 @@
       <p>Not affiliated with Google, ElevenLabs, Kyutai, Alibaba Cloud, the Qwen team, sherpa-onnx, LiteRT-LM, or Gumroad.</p>
     </div>
   </footer>
+  <script>
+    document.querySelectorAll('#holiday audio').forEach((audio) => {
+      audio.addEventListener('play', () => {
+        document.querySelectorAll('#holiday audio').forEach((other) => {
+          if (other !== audio) other.pause();
+        });
+      });
+    });
+  </script>
 </body>
 </html>
