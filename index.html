@@ -58,11 +58,16 @@
     .card ul { color:var(--mint); font-size:.88rem; padding-left:1.1rem; margin:0 0 1.1rem; }
     .card .btn { margin-top:auto; text-align:center; }
     .card audio { width:100%; margin:.2rem 0 .35rem; }
-    .card .preview-label { color:var(--sand); font-size:.76rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin:.2rem 0 .25rem; }
-    .card .preview-note { color:#a9c7ba; font-size:.78rem; margin:0 0 .8rem; }
+    .card .preview-label, .song-card .preview-label { color:var(--sand); font-size:.76rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin:.2rem 0 .25rem; }
+    .card .preview-note, .song-card .preview-note { color:#a9c7ba; font-size:.78rem; margin:0 0 .8rem; }
     .card .preview-transcript { border:0; border-top:1px solid var(--line); margin:0 0 .6rem; padding:.1rem 0 0; }
     .card .preview-transcript summary { color:var(--sand); font-size:.8rem; font-weight:700; line-height:1.4; padding:.55rem 0; }
     .card .preview-transcript p { color:var(--mint); font-size:.85rem; line-height:1.55; margin:0 0 .5rem; }
+    .song-card { margin-top:18px; background:var(--green2); border:1px solid var(--sand); border-radius:16px; padding:22px; }
+    .song-card h3 { margin:.35rem 0 .4rem; font-size:1.35rem; }
+    .song-card .song-desc { color:var(--mint); font-size:.93rem; margin:.4rem 0 .8rem; }
+    .song-card audio { width:100%; max-width:560px; margin:.2rem 0 .35rem; }
+    .song-card .song-credit { color:#a9c7ba; font-size:.78rem; margin:.6rem 0 0; }
     summary:focus-visible { outline:2px solid var(--sand); outline-offset:2px; border-radius:4px; }
     .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; counter-reset:step; }
     .step { border-left:2px solid var(--sand); padding:0 0 0 18px; }
@@ -264,6 +269,18 @@
           </article>
         </div>
         <p class="fine">Pay what you want; start at $0. Suggested price $9.99. One APK for one phone. Personal-use gift. Do not resell the APK or the voice.</p>
+        <article class="song-card" id="holiday-song">
+          <div class="eyebrow">Holiday song · Free to play</div>
+          <h3>Christmas Is Better Together</h3>
+          <p class="song-desc">An original Christmas song. Santa, Mrs. Claus, and the Head Elf sing their verses with their character voices over an instrumental backing. The choruses keep the original group singers.</p>
+          <p class="preview-label">Hear the character-voice Christmas song</p>
+          <audio controls preload="none" aria-label="Christmas Is Better Together character-voice song">
+            <source src="audio/christmas-is-better-together-character-voices.mp3" type="audio/mpeg">
+            <a href="audio/christmas-is-better-together-character-voices.mp3">Hear the Christmas song</a>
+          </audio>
+          <p class="preview-note"><a href="audio/christmas-is-better-together-character-voices.mp3">Download the MP3</a> · Full song · 2:27</p>
+          <p class="song-credit"><strong>Song credits:</strong> Made with ElevenLabs Music (music_v2_5), stem separation, and Voice Changer v2 (eleven_voice_changer_v2). Pocket TTS by Kyutai, licensed CC-BY-4.0. ONNX export by KevinAHM. Kyutai does not endorse this product.</p>
+        </article>
       </div>
     </section>
 
