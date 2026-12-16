@@ -30,7 +30,7 @@
     .top { padding:18px 0; border-bottom:1px solid var(--line); }
     .top .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; }
     .brand { color:var(--cream); text-decoration:none; font-weight:800; letter-spacing:.02em; }
-    .top nav { display:flex; gap:18px; flex-wrap:wrap; font-size:.92rem; }
+    .top nav { display:flex; gap:4px 18px; flex-wrap:wrap; font-size:.92rem; }
     .top nav a { color:var(--mint); text-decoration:none; }
     .top nav a:hover { color:var(--sand); }
     .hero { padding:clamp(38px,7vw,84px) 0 46px; background:radial-gradient(ellipse at 20% 0%, #1b5d4e 0%, var(--green) 44%, var(--ink) 100%); }
@@ -67,7 +67,11 @@
     .song-card h3 { margin:.35rem 0 .4rem; font-size:1.35rem; }
     .song-card .song-desc { color:var(--mint); font-size:.93rem; margin:.4rem 0 .8rem; }
     .song-card audio { width:100%; max-width:560px; margin:.2rem 0 .35rem; }
-    .song-card .song-credit { color:#a9c7ba; font-size:.78rem; margin:.6rem 0 0; }
+    .song-card { scroll-margin-top:18px; }
+    .song-card .song-credit { color:#a9c7ba; font-size:.78rem; margin:.9rem 0 0; }
+    .song-card .song-share { display:flex; flex-wrap:wrap; align-items:center; gap:10px 12px; margin:.9rem 0 0; }
+    .song-card .song-share .btn { cursor:pointer; }
+    .song-card .share-status { color:#a9c7ba; font-size:.78rem; line-height:1.4; overflow-wrap:anywhere; min-width:0; }
     summary:focus-visible { outline:2px solid var(--sand); outline-offset:2px; border-radius:4px; }
     .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; counter-reset:step; }
     .step { border-left:2px solid var(--sand); padding:0 0 0 18px; }
@@ -83,7 +87,7 @@
     .foot { padding:28px 0 46px; color:#9ebbb0; font-size:.82rem; }
     .foot a { color:var(--mint); }
     @media (max-width:850px) { .hero-grid,.band-grid { grid-template-columns:1fr; } .grid,.steps { grid-template-columns:1fr; } .cover { max-width:640px; } }
-    @media (max-width:520px) { .top nav { gap:10px; font-size:.82rem; } .top .wrap { align-items:flex-start; } .brand { white-space:nowrap; } }
+    @media (max-width:600px) { .top { padding:14px 0; } .top .wrap { flex-direction:column; align-items:flex-start; gap:8px; } .top nav { width:100%; gap:2px 16px; font-size:.86rem; } .top nav a { padding:6px 0; } .brand { white-space:nowrap; } }
   </style>
   <script type="application/ld+json">
   {
@@ -147,6 +151,7 @@
       <nav aria-label="Page navigation">
         <a href="#editions">Editions</a>
         <a href="#holiday">Holiday gifts</a>
+        <a href="#holiday-song">Christmas song</a>
         <a href="#gift">How it works</a>
         <a href="#guide">Free guide</a>
         <a href="https://mrtscomputers.com/pages/products.html">All products</a>
@@ -279,6 +284,10 @@
             <a href="audio/christmas-is-better-together-character-voices.mp3">Hear the Christmas song</a>
           </audio>
           <p class="preview-note"><a href="audio/christmas-is-better-together-character-voices.mp3">Download the MP3</a> · Full song · 2:27</p>
+          <div class="song-share">
+            <a class="btn btn-ghost" id="share-holiday-song" href="https://mrtscomputers.com/pages/mrts-voice.html#holiday-song" data-share-url="https://mrtscomputers.com/pages/mrts-voice.html#holiday-song" title="Share a link that opens the Christmas song">Share this song</a>
+            <span class="share-status" id="share-holiday-song-status" role="status" aria-live="polite"></span>
+          </div>
           <p class="song-credit"><strong>Song credits:</strong> Made with ElevenLabs Music (music_v2_5), stem separation, and Voice Changer v2 (eleven_voice_changer_v2).</p>
           <p class="song-credit"><strong>Voice preview credit:</strong> The Pocket TTS credit covers the voice previews on this page, not this song. Pocket TTS by Kyutai, licensed CC-BY-4.0. ONNX export by KevinAHM. Kyutai does not endorse this product.</p>
         </article>
@@ -355,6 +364,37 @@
         });
       });
     });
+    const shareSong = document.getElementById('share-holiday-song');
+    const shareSongStatus = document.getElementById('share-holiday-song-status');
+    if (shareSong && shareSongStatus) {
+      const songShareUrl = shareSong.dataset.shareUrl || shareSong.href;
+      shareSong.addEventListener('click', async (event) => {
+        event.preventDefault();
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: 'Christmas Is Better Together',
+              text: 'Listen to the Talk with Jeff Christmas song.',
+              url: songShareUrl,
+            });
+            shareSongStatus.textContent = '';
+            return;
+          } catch (error) {
+            if (error && error.name === 'AbortError') return;
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(songShareUrl);
+          shareSongStatus.textContent = 'Song link copied.';
+        } catch (error) {
+          shareSongStatus.textContent = '';
+          const link = document.createElement('a');
+          link.href = songShareUrl;
+          link.textContent = songShareUrl;
+          shareSongStatus.append('Copy this link: ', link);
+        }
+      });
+    }
   </script>
 </body>
 </html>
